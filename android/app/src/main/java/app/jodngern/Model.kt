@@ -46,11 +46,11 @@ val DEFAULT_CATS = listOf(
 private fun JSONObject.str(k: String) = if (isNull(k)) "" else optString(k, "")
 private fun JSONObject.satang(k: String): Long =
     BigDecimal(get(k).toString()).movePointRight(2).setScale(0, RoundingMode.HALF_UP).toLong()
-private fun baht(satang: Long) = BigDecimal.valueOf(satang, 2).toDouble()
+private fun inBaht(satang: Long) = BigDecimal.valueOf(satang, 2).toDouble()
 
-fun Tx.toJson(): JSONObject = JSONObject().put("id", id).put("type", type).put("amount", baht(amount))
+fun Tx.toJson(): JSONObject = JSONObject().put("id", id).put("type", type).put("amount", inBaht(amount))
     .put("cat", cat).put("payee", payee).put("note", note).put("date", date).put("time", time)
-    .put("source", source).put("ref", ref).put("fee", baht(fee)).put("recId", recId)
+    .put("source", source).put("ref", ref).put("fee", inBaht(fee)).put("recId", recId)
 
 fun txFrom(o: JSONObject) = Tx(
     o.getString("id"), o.getString("type"), o.satang("amount"), o.str("cat"), o.str("payee"), o.str("note"),
@@ -59,7 +59,7 @@ fun txFrom(o: JSONObject) = Tx(
 )
 
 fun Rec.toJson(): JSONObject = JSONObject().put("id", id).put("type", type).put("name", name)
-    .put("amount", baht(amount)).put("cat", cat).put("days", JSONArray(days.sorted()))
+    .put("amount", inBaht(amount)).put("cat", cat).put("days", JSONArray(days.sorted()))
     .put("active", active).put("last", last)
 
 fun recFrom(o: JSONObject): Rec {
