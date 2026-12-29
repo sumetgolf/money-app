@@ -41,7 +41,13 @@ import kotlinx.coroutines.withContext
 
 @Composable
 fun PageHost(vm: AppVm, d: Data, page: Page) {
-    val close = { if (page is Page.Review) vm.closeReview() else vm.page = null }
+    val close: () -> Unit = {
+        if (page is Page.Review) {
+            vm.closeReview()
+        } else {
+            vm.page = null
+        }
+    }
     BackHandler(onBack = close)
     when (page) {
         is Page.EditTx -> key(page.v.id) { TxForm(vm, d, page, close) }

@@ -191,7 +191,7 @@ class AppVm(private val app: Application) : AndroidViewModel(app) {
         if (on.any { parseBaht(it.amount) == null }) return toast("มีใบที่ยังไม่ได้ใส่จำนวนเงิน")
         if (on.any { it.type != TRANSFER && it.cat.isEmpty() }) return toast("เลือกหมวดก่อน")
         val list = on.map {
-            val fee = if (it.type == EXPENSE) it.fee else 0
+            val fee = if (it.type == EXPENSE) it.fee else 0L
             Tx(it.id, it.type, parseBaht(it.amount)!! + fee, if (it.type == TRANSFER) "" else it.cat, it.payee.trim(), "", it.date, it.time, "slip", it.ref, fee)
         }
         commit("บันทึกแล้ว ${list.size} รายการ") {
