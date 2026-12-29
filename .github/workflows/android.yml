@@ -76,3 +76,25 @@ jobs:
         with:
           name: jodngern-${{ github.run_number }}
           path: android/app/build/outputs/apk/release/*.apk
+
+  # แจกตัวทดลองเป็นลิงก์ .apk ในหน้า Releases (ใครมีลิงก์ก็โหลดได้)
+  publish-test:
+    needs: build
+    if: github.ref == 'refs/heads/android-app'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: jodngern-test-${{ github.run_number }}
+      - name: Publish test APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: test-${{ github.run_number }}
+        run: |
+          mv app-debug.apk "jodngern-$TAG.apk"
+          gh release create "$TAG" "jodngern-$TAG.apk" --prerelease --target "$GITHUB_SHA" \
+            --title "จดเงิน (ทดลอง) $TAG" --notes "ตัวทดลอง ยังไม่ควรใช้เก็บข้อมูลจริงระยะยาว"
