@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>จดเงิน</title>
+<meta name="theme-color" content="#eef1f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12161f" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="view"></main>
+<nav id="tabs" aria-label="เมนูหลัก">
+  <button data-tab="day">รายวัน</button>
+  <button data-tab="month">ภาพรวม</button>
+  <button data-act="add" class="add" aria-label="เพิ่มรายการ">+</button>
+  <button data-tab="rec">ประจำ</button>
+  <button data-tab="set">ตั้งค่า</button>
+</nav>
+<dialog id="sheet"></dialog>
+<div id="toast" role="status"></div>
+<input type="file" id="pickSlips" accept="image/*" multiple hidden>
+<input type="file" id="pickBackup" accept=".json,application/json" hidden>
+<script src="vendor/tesseract.min.js"></script>
+<script src="vendor/jsQR.js"></script>
+<script src="slip.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
